@@ -334,6 +334,52 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .scorepop{position:absolute;right:1.2rem;top:1rem;font-family:var(--display);font-weight:800;color:var(--ok);font-size:1.4rem;opacity:0;pointer-events:none}
 .scorepop.go{animation:pop 1s ease-out}
 @keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-30px) scale(1)}}
+/* which shark are you */
+.wsy{background:var(--deep);color:var(--deep-fg);overflow:hidden;position:relative}
+.wsy .eyebrow{color:var(--accent-2)}
+.wsy .lede{color:var(--deep-muted)}
+.wsy .inner{position:relative;z-index:1}
+.wsysea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wbox{max-width:760px;margin-top:2rem;position:relative}
+.wcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);padding:1.6rem;display:grid;gap:1.1rem;backdrop-filter:blur(4px)}
+.wcard.enter{animation:slidein .45s cubic-bezier(.2,.7,.2,1)}
+.wcount{font-family:var(--display);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--deep-muted);font-variant-numeric:tabular-nums}
+.wbar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+.wbar i{display:block;height:100%;background:var(--accent-2);width:0;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.wq{font-family:var(--display);font-size:clamp(1.3rem,3vw,1.8rem);font-weight:800;line-height:1.2;text-wrap:balance;color:#fff}
+.wopts{display:grid;gap:.6rem}
+.wopt{text-align:left;font:inherit;font-size:1.02rem;color:var(--deep-fg);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);padding:.85rem 1rem .85rem 3rem;border-radius:6px;cursor:pointer;position:relative;transition:transform .15s,background .2s,border-color .2s}
+.wopt::before{content:attr(data-k);position:absolute;left:.9rem;top:50%;transform:translateY(-50%);width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid var(--accent-2);color:var(--accent-2);font-family:var(--display);font-weight:800;font-size:.8rem;display:grid;place-items:center}
+.wopt:hover{background:rgba(240,179,92,.12);border-color:var(--accent-2);transform:translateX(4px)}
+.wopt.pick{background:var(--accent-2);color:#10242c;border-color:var(--accent-2)}
+.wopt.pick::before{background:#10242c;color:var(--accent-2);border-color:#10242c}
+.wstart{display:grid;gap:1rem;justify-items:start}
+.wstart .big{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;color:#fff}
+.wstart p{color:var(--deep-muted)}
+.wgo{font-family:var(--display);font-weight:800;font-size:1.05rem;padding:.8rem 1.5rem;background:var(--accent-2);color:#10242c;border:0;border-radius:999px;cursor:pointer;transition:transform .2s}
+.wgo:hover{transform:translateY(-2px)}
+.wres{display:grid;gap:0;background:var(--surface);color:var(--fg);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.wres .pic{position:relative;aspect-ratio:16/9;max-width:100%;overflow:hidden;background:var(--bg-2)}
+.wres .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.wres .pic::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(180deg,rgba(6,35,47,0),rgba(6,35,47,.85))}
+.wres .youare{position:absolute;left:1.4rem;bottom:1.2rem;right:1.4rem;color:#fff;z-index:1}
+.wres .youare small{display:block;font-family:var(--display);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:.2rem}
+.wres .youare b{font-family:var(--display);font-size:clamp(1.8rem,5vw,3rem);font-weight:800;line-height:1;letter-spacing:-.02em}
+.wres .body{padding:1.5rem;display:grid;gap:1rem}
+.wres .tag{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--accent)}
+.wres p{color:var(--muted)}
+.wtraits{display:flex;gap:.5rem;flex-wrap:wrap}
+.wtraits span{font-family:var(--display);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;background:var(--bg-2);color:var(--fg)}
+.wfact{border-left:3px solid var(--accent-2);padding-left:1rem;font-size:1rem}
+.wfact b{font-family:var(--display)}
+.wrow{display:flex;gap:.75rem;flex-wrap:wrap;padding-top:.3rem}
+.wres .qnext{background:var(--accent);color:#fff}
+.wres .qghost{color:var(--accent);border-color:var(--accent)}
+.wmatch{font-size:.9rem;color:var(--muted)}
+.wmatch b{font-family:var(--display);color:var(--fg)}
+.wconfetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){.wcard.enter{animation:none}}
+
 /* pledges */
 .act li{list-style:none;position:relative;padding-left:2rem;cursor:pointer;transition:color .3s}
 .act ul{padding-left:0}
@@ -555,7 +601,7 @@ footer li+li{margin-top:.25rem}
           <div class="fact" hidden><span class="fn">6</span><div><h3>You've probably eaten shark without knowing</h3><p>"Rock salmon", "huss" and "flake" on a chip shop board are all shark. Squalene in skincare is often shark liver oil. Reading labels is honestly one of the easiest things you can do.</p></div></div>
           <div class="fact" hidden><span class="fn">7</span><div><h3>Sharks come back when we let them</h3><p>Great whites are coming back to the east coast of America now they're protected. Grey nurse sharks are slowly recovering in Australia. Some beaches have swapped shark nets for drones and alarms. None of it took a miracle. It just took people deciding it mattered.</p></div></div>
         </div>
-        <div class="qrow"><button class="qnext" id="qfact" type="button">Show me a fact</button><button class="qghost" id="qcopy" type="button">Copy my score</button><button class="qghost" id="qagain" type="button">Try again</button></div>
+        <div class="qrow"><button class="qnext" id="qfact" type="button">Show me a fact</button><button class="qghost" id="qcopy" type="button">Copy my score</button><button class="qghost" id="qagain" type="button">Try again</button><a class="qghost" href="#whichshark" style="text-decoration:none;display:inline-flex;align-items:center">Which shark are you?</a></div>
       </div>
     </div>
   </div>
@@ -692,6 +738,141 @@ footer li+li{margin-top:.25rem}
 })();
 </script>
 
+<section class="band wsy" id="whichshark">
+  <canvas class="wsysea" id="wsysea" aria-hidden="true"></canvas>
+  <div class="inner">
+    <span class="eyebrow">Just for fun</span>
+    <h2 style="margin-top:.6rem;color:#fff">Which shark are you?</h2>
+    <p class="lede" style="margin-top:1rem">Eight quick questions about how you actually behave. No wrong answers, just a shark at the end that's basically you.</p>
+    <div class="wbox" id="wbox">
+      <canvas class="wconfetti" id="wconfetti" aria-hidden="true"></canvas>
+      <div class="wcard wstart" id="wstart">
+        <div class="big">Everyone's got a shark in them. Let's find yours.</div>
+        <p>Answer honestly. Picking what you wish you'd do instead of what you'd actually do is cheating, and sharks can tell.</p>
+        <button class="wgo" id="wgo" type="button">Find my shark</button>
+      </div>
+      <div class="wcard" id="wcard" hidden>
+        <div class="wcount" id="wcount">Question 1 of 8</div>
+        <div class="wbar"><i id="wbarfill"></i></div>
+        <div class="wq" id="wq"></div>
+        <div class="wopts" id="wopts"></div>
+      </div>
+      <div class="wres" id="wres" hidden>
+        <div class="pic"><img id="wimg" src="" alt=""><div class="youare"><small>You are a</small><b id="wname"></b></div></div>
+        <div class="body">
+          <div class="tag" id="wtag"></div>
+          <p id="wdesc"></p>
+          <div class="wtraits" id="wtraits"></div>
+          <div class="wfact"><b>Shark fact:</b> <span id="wfactt"></span></div>
+          <div class="wmatch" id="wmatch"></div>
+          <div class="wrow"><button class="qnext" id="wcopy" type="button">Copy my result</button><button class="qghost" id="wagain" type="button">Go again</button><a class="qghost" href="#quiz" style="text-decoration:none;display:inline-flex;align-items:center">Try the true or false quiz</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+  /* keys: gw great white, ws whale shark, hh hammerhead, th thresher, an angelshark, ow oceanic whitetip */
+  var Q=[
+    ["It's Saturday morning. What are you doing?",[
+      ["Already out doing something. Can't sit still.","gw"],
+      ["Slow breakfast, music on, no rush at all.","ws"],
+      ["Planning the whole day in my head before I've got up.","hh"],
+      ["Still asleep. Will wake up when my body decides.","an"]]],
+    ["Your friends would describe you as...",[
+      ["The one who says what everyone else is thinking.","gw"],
+      ["The calm one. Nothing really rattles me.","ws"],
+      ["The one who notices everything, even the tiny stuff.","hh"],
+      ["The one with a weird talent nobody expected.","th"]]],
+    ["Group project. What's your role?",[
+      ["I take charge. Someone has to.","gw"],
+      ["I keep the peace and make sure everyone's okay.","ws"],
+      ["I do the research and find the thing everyone missed.","hh"],
+      ["I quietly do my bit and hand it in without any fuss.","an"]]],
+    ["Someone's being unfair to your mate. You...",[
+      ["Go straight over and sort it. Right now.","gw"],
+      ["Pull them aside later and talk it through properly.","ws"],
+      ["Come at it from an angle they didn't see coming.","th"],
+      ["Keep my distance but make sure they know I've got them.","ow"]]],
+    ["Pick a holiday.",[
+      ["Somewhere wild and cold with big waves.","gw"],
+      ["Warm, clear water. Snorkelling. Nowhere to be.","ws"],
+      ["A road trip with no fixed plan, just keep going.","ow"],
+      ["A quiet beach where nobody can find me.","an"]]],
+    ["How do you handle a problem?",[
+      ["Head on. Fast. Deal with the mess after.","gw"],
+      ["Patiently. It usually sorts itself if you wait.","ws"],
+      ["I look at it from every side first, then move.","hh"],
+      ["Something clever and unexpected that nobody else thought of.","th"]]],
+    ["Your energy level, honestly:",[
+      ["Full power or asleep. Nothing in between.","gw"],
+      ["Steady. Same pace all day, every day.","ws"],
+      ["Restless. I need to be moving or going somewhere.","ow"],
+      ["Low key. I save it for when it actually matters.","an"]]],
+    ["What annoys you most?",[
+      ["People who are all talk.","gw"],
+      ["People who are mean for no reason.","ws"],
+      ["People who don't pay attention.","hh"],
+      ["Being told I'm not what people expected. I'm doing it anyway.","th"]]]
+  ];
+  var R={
+    gw:{name:"Great white",img:"img/greatwhite.jpg",tag:"The one everyone's heard of, and most people have completely wrong.",desc:"You're bold, direct, and you don't do things by halves. People sometimes think you're scarier than you are, but anyone who actually knows you knows you mostly just want to get on with it (and maybe a seal). You lead without asking to, and you're the first one in when it matters.",traits:["Bold","Direct","Loyal","Misunderstood"],fact:"Great whites can detect a drop of blood in 100 litres of water, but most of the time they'd rather avoid people altogether. They came back on the US east coast once they were protected. Proof that being feared doesn't mean you can't be looked after."},
+    ws:{name:"Whale shark",img:"img/whaleshark.jpg",tag:"Biggest fish in the sea. Gentlest thing in it.",desc:"You're the calm in the room. Big heart, slow pace, zero interest in drama. People feel safe around you without quite knowing why. You take your time, you don't need to prove anything, and you're happiest when everyone around you is okay.",traits:["Gentle","Patient","Big-hearted","Unbothered"],fact:"Whale sharks grow up to 18 metres and eat nothing bigger than plankton. Every one has its own pattern of spots, like a fingerprint, and whole towns in Mexico and the Philippines make their living from people coming to swim next to them."},
+    hh:{name:"Scalloped hammerhead",img:"img/hammerhead.jpg",tag:"Sees what nobody else sees.",desc:"You notice everything. The detail someone missed, the mood in a room, the thing that doesn't add up. You think before you act and you're usually three steps ahead. People come to you when they want the real picture, not the easy answer.",traits:["Observant","Clever","Thoughtful","Ahead of the game"],fact:"That wide head is packed with sensors that can feel the heartbeat of a ray buried under sand. Hammerheads also swim in huge schools, which is rare for sharks. Clever and sociable. (Also, for the record, this is Harriet's favourite.)"},
+    th:{name:"Pelagic thresher",img:"img/thresher.jpg",tag:"Does things the way nobody else does.",desc:"You've got a talent that doesn't fit the usual boxes, and you've stopped apologising for it. You solve problems sideways. People underestimate you right up until the moment they don't. Quiet confidence, surprising results.",traits:["Creative","Unexpected","Quietly confident","One of a kind"],fact:"A thresher's tail is as long as its whole body, and it whips it over its head to stun fish before eating them. No other shark hunts like that. They've also been filmed getting cleaned by tiny wrasse at underwater 'cleaning stations', politely waiting their turn."},
+    an:{name:"Angelshark",img:"img/angelshark.jpg",tag:"Low key. Underestimated. Secretly brilliant.",desc:"You don't need the spotlight. You're happiest blending in, doing your own thing, and only making a move when it actually counts. People who overlook you are making a mistake. There's a lot more going on than you let on.",traits:["Calm","Patient","Independent","Hidden depths"],fact:"Angelsharks lie flat on the seabed, half buried in sand, and can stay still for days before striking in a tenth of a second. They used to be common all round Britain and are now one of the rarest sharks in Europe, hanging on around the Canary Islands and a few bays in Wales."},
+    ow:{name:"Oceanic whitetip",img:"img/whitetip.jpg",tag:"Built for the open road.",desc:"You can't stay in one place for long. You're curious, independent, and a bit of a wanderer. You make friends everywhere and keep moving anyway. You'd rather see what's over the horizon than sit still wondering about it.",traits:["Curious","Free","Restless","Independent"],fact:"Oceanic whitetips roam the open ocean, often with pilot fish swimming alongside them. They used to be one of the most common big animals on Earth. Decades of longline fishing have cut them by over 90% in some oceans, which is why they're on this site."}
+  };
+  var i=0,score={},wcard=$('wcard'),wstart=$('wstart'),wres=$('wres'),wq=$('wq'),wopts=$('wopts'),wcount=$('wcount'),wbar=$('wbarfill');
+  function show(){
+    wcount.textContent='Question '+(i+1)+' of '+Q.length;wbar.style.width=(i/Q.length*100)+'%';
+    wq.textContent=Q[i][0];wopts.innerHTML='';
+    var opts=Q[i][1].slice();for(var a=opts.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=opts[a];opts[a]=opts[b];opts[b]=t}
+    opts.forEach(function(o,k){var btn=document.createElement('button');btn.type='button';btn.className='wopt';btn.dataset.k='ABCD'[k];btn.textContent=o[0];
+      btn.addEventListener('click',function(){if(btn.classList.contains('pick'))return;btn.classList.add('pick');score[o[1]]=(score[o[1]]||0)+1;
+        setTimeout(function(){i++;if(i<Q.length){show()}else{finish()}},RM?0:380)});
+      wopts.appendChild(btn)});
+    wcard.classList.remove('enter');void wcard.offsetWidth;wcard.classList.add('enter');
+  }
+  function finish(){
+    wbar.style.width='100%';
+    var best=null,bs=-1,total=0;for(var k in score){total+=score[k];if(score[k]>bs){bs=score[k];best=k}}
+    var r=R[best];
+    $('wimg').src=r.img;$('wimg').alt=r.name;$('wname').textContent=r.name;$('wtag').textContent=r.tag;$('wdesc').textContent=r.desc;$('wfactt').textContent=r.fact;
+    $('wtraits').innerHTML=r.traits.map(function(t){return '<span>'+t+'</span>'}).join('');
+    var second=null,ss=-1;for(var k2 in score){if(k2!==best&&score[k2]>ss){ss=score[k2];second=k2}}
+    $('wmatch').innerHTML='<b>'+Math.round(bs/total*100)+'% '+r.name.toLowerCase()+'</b>'+(second&&ss>0?', with a bit of '+R[second].name.toLowerCase()+' in there too.':'. Pure shark.');
+    wcard.hidden=true;wres.hidden=false;
+    wres.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+    if(!RM)setTimeout(function(){burst(60)},400);
+  }
+  $('wgo').addEventListener('click',function(){i=0;score={};wstart.hidden=true;wres.hidden=true;wcard.hidden=false;show()});
+  $('wagain').addEventListener('click',function(){wres.hidden=true;wstart.hidden=false;wstart.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+  $('wcopy').addEventListener('click',function(){
+    var txt='I\u2019m a '+$('wname').textContent.toLowerCase()+' apparently. Find out which shark you are at sharksneedus.com';var b=this;
+    function done(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy my result'},1800)}
+    function fb(){var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){b.textContent=txt}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else fb();
+  });
+  /* confetti */
+  var cv=$('wconfetti'),ctx=cv.getContext('2d'),parts=[],raf=null;
+  function burst(n){
+    var box=$('wbox');cv.width=box.clientWidth;cv.height=box.clientHeight;
+    var cols=['#f0b35c','#5fc1df','#2e8b5e','#ffffff'];
+    for(var k=0;k<n;k++)parts.push({x:cv.width/2,y:Math.min(200,cv.height/3),vx:(Math.random()-.5)*16,vy:-Math.random()*12-3,g:.45,r:Math.random()*6+3,c:cols[k%cols.length],a:1,rot:Math.random()*6,vr:(Math.random()-.5)*.3});
+    if(!raf)raf=requestAnimationFrame(step);
+  }
+  function step(){ctx.clearRect(0,0,cv.width,cv.height);
+    for(var k=parts.length-1;k>=0;k--){var p=parts[k];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.98;p.a-=.012;p.rot+=p.vr;if(p.a<=0||p.y>cv.height){parts.splice(k,1);continue}
+      ctx.save();ctx.globalAlpha=p.a;ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);ctx.restore()}
+    if(parts.length)raf=requestAnimationFrame(step);else{raf=null;ctx.clearRect(0,0,cv.width,cv.height)}}
+})();
+</script>
+
 <section class="band">
   <div class="inner">
     <span class="eyebrow">What you can do</span>
@@ -798,6 +979,7 @@ footer li+li{margin-top:.25rem}
   bubbleField($('bubbles'),{n:28,col:'rgba(13,107,138,.3)'});
   bubbleField($('sea'),{n:34,col:'rgba(13,107,138,.22)',fixed:true,maxr:7});
   bubbleField($('deepsea'),{n:40,col:'rgba(230,241,244,.28)',maxr:5});
+  bubbleField($('wsysea'),{n:40,col:'rgba(230,241,244,.28)',maxr:5});
 
   /* click bursts */
   var bc=$('burstc');
