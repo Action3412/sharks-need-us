@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Sharks Matter to Me | Sharks Need Us</title>
+<link rel="icon" type="image/png" href="img/logo-hammerhead.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{
+  --bg:#f2f6f7;--bg-2:#e2ecef;--surface:#ffffff;--fg:#10242c;--muted:#4f666e;--line:#c9d8dd;
+  --accent:#0d6b8a;--accent-2:#f0b35c;--danger:#c2452b;--ok:#2e8b5e;--deep:#06232f;--deep-fg:#e6f1f4;--deep-muted:#9db7c0;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Lora",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0a1b22;--bg-2:#0f262f;--surface:#132e38;--fg:#e6f1f4;--muted:#9db7c0;--line:#244852;--accent:#5fc1df;--accent-2:#f3c377;--danger:#ff7a5c;--ok:#5ccf93;--deep:#03151d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1b22;--bg-2:#0f262f;--surface:#132e38;--fg:#e6f1f4;--muted:#9db7c0;--line:#244852;--accent:#5fc1df;--accent-2:#f3c377;--danger:#ff7a5c;--ok:#5ccf93;--deep:#03151d;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.8rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.band{padding-block:4rem;position:relative;z-index:1}
+.inner{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--display);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.18rem;max-width:62ch;color:var(--muted)}
+.prose{max-width:66ch}.prose p+p{margin-top:1rem}
+.logobar{padding-block:1.1rem;background:#06232f;position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#06232f}
+.logobar-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:1rem;text-decoration:none;color:#e6f1f4;width:fit-content}
+.logo img{height:52px;width:auto}
+.logo .lname{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+.logo .lname span{color:#5fc1df}
+.logo .lslogan{font-family:var(--body);font-style:italic;font-size:.82rem;color:#9db7c0;margin-top:.3rem}
+.back{font-family:var(--display);font-weight:700;font-size:.85rem;color:#e6f1f4;text-decoration:none;border:2px solid #5fc1df;padding:.45rem .9rem;border-radius:999px;display:inline-flex;align-items:center;gap:.4rem}
+.back:hover{background:#5fc1df;color:#06232f}
+.hero{background:linear-gradient(180deg,var(--accent-2),#e9a847 70%,var(--bg) 70.01%);padding-block:3rem 0;position:relative;z-index:1;overflow:hidden}
+.hero .inner{display:grid;gap:1.4rem}
+.hero .eyebrow{color:#06232f}
+.hero h1{color:#06232f;max-width:16ch}
+.hero .lede{color:#2b2a22;max-width:60ch}
+.hero-img{margin-top:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.5rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.12)}
+.hero-img img{max-width:100%;height:auto;max-height:200px}
+.hero-img blockquote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.25}
+.hero-img blockquote::before{content:"\201C";color:var(--accent-2)}.hero-img blockquote::after{content:"\201D";color:var(--accent-2)}
+.hero-img cite{display:block;font-style:normal;font-size:.95rem;color:var(--muted);margin-top:.6rem}
+@media (max-width:700px){.hero-img{grid-template-columns:1fr}.hero-img img{max-height:140px;justify-self:center}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+.fact{border-top:3px solid var(--accent);padding-top:.7rem}
+.fact b{display:block;font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1.05}
+.fact span{font-size:.92rem;color:var(--muted)}
+/* timeline */
+.tl{position:relative;margin-top:2rem;max-width:760px;display:grid;gap:0}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--line)}
+.ev{display:grid;grid-template-columns:26px 1fr;gap:1rem;padding-block:.9rem;cursor:pointer}
+.ev .dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--accent);background:var(--bg);transition:background .3s,transform .3s;position:relative;z-index:1}
+.ev.open .dot{background:var(--accent);transform:scale(1.15)}
+.ev .yr{font-family:var(--display);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;font-size:.95rem}
+.ev h3{margin-top:.1rem}
+.ev .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
+.ev .more>p{overflow:hidden;min-height:0;color:var(--muted);font-size:1rem}
+.ev.open .more{grid-template-rows:1fr}
+.ev .hint{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+.ev.open .hint{display:none}
+/* deep */
+.deep{background:var(--deep);color:var(--deep-fg);overflow:hidden}
+.deep .eyebrow{color:var(--accent-2)}
+.deep .lede{color:var(--deep-muted)}
+.deep .inner{position:relative;z-index:1}
+.deepsea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sharkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:2rem}
+.sg{border:1px solid rgba(255,255,255,.14);padding:1.2rem;display:grid;gap:.5rem;transition:transform .25s,border-color .25s}
+.sg:hover{transform:translateY(-4px);border-color:var(--accent-2)}
+.sg h3{color:var(--deep-fg)}.sg p{color:var(--deep-muted);font-size:1rem}
+.sg .n{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--accent-2);line-height:1}
+/* loves */
+.loves{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2rem}
+.love{padding-top:1rem;border-top:3px solid var(--accent-2);display:grid;gap:.5rem}
+.love p{color:var(--muted);font-size:1rem}
+.orgs{margin-top:2rem;display:grid;gap:.6rem}
+.orgs a{font-family:var(--display);font-weight:700;text-decoration:none;border-bottom:2px solid currentColor}
+.orgs span{color:var(--muted);font-size:.95rem}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem}
+.book{background:var(--surface);border:1px solid var(--line);padding:1rem 1.1rem;display:grid;gap:.25rem}
+.book b{font-family:var(--display)}.book span{font-size:.92rem;color:var(--muted)}
+.cta{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:800;font-size:1.05rem;padding:.8rem 1.4rem;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--accent-2);color:#10242c}
+footer{padding-block:2.5rem 3rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);position:relative;z-index:1}
+footer ul{padding-left:1.2rem;margin:.5rem 0 0}
+.sea{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+</style>
+
+<style>
+.why .shero{background:linear-gradient(180deg,#06232f,#0b3344 70%,var(--bg) 70.01%)}
+.why .shero .eyebrow{color:var(--accent-2)}
+.why .shero h1{color:#fff;max-width:18ch}
+.why .shero .lede{color:#9db7c0}
+.qcardw{margin-top:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.qcardw img{max-width:100%;height:auto;max-height:150px}
+.qcardw blockquote{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.25;color:var(--fg)}
+.qcardw blockquote::before{content:"\201C";color:var(--accent-2)}.qcardw blockquote::after{content:"\201D";color:var(--accent-2)}
+.qcardw cite{display:block;font-style:normal;font-size:.95rem;color:var(--muted);margin-top:.6rem}
+@media (max-width:700px){.qcardw{grid-template-columns:1fr}.qcardw img{max-width:70%;justify-self:start}}
+.why .shero-img img{max-height:150px}
+.chapter{display:grid;gap:1rem;max-width:66ch}
+.chapter .num{font-family:var(--display);font-weight:800;font-size:3.5rem;line-height:1;color:var(--accent-2);letter-spacing:-.03em}
+.chapter h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+.chapter p{font-size:1.08rem;color:var(--muted)}
+.chapter p+p{margin-top:.2rem}
+.pull{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3.4vw,2.2rem);line-height:1.15;letter-spacing:-.01em;color:var(--fg);border-left:4px solid var(--accent-2);padding-left:1.2rem;margin-top:.5rem;text-wrap:balance}
+.spark{background:var(--surface);border:1px solid var(--line);padding:1.3rem 1.5rem;display:grid;gap:.4rem;max-width:66ch;margin-top:1rem}
+.spark b{font-family:var(--display)}
+.spark span{font-size:.95rem;color:var(--muted)}
+.ten{background:var(--deep);color:var(--deep-fg)}
+.ten .eyebrow{color:var(--accent-2)}
+.ten h2,.ten .pull{color:#fff}
+.ten p{color:var(--deep-muted)}
+.ten .pull{border-color:var(--accent-2)}
+.signoff{margin-top:2rem;font-family:var(--display);font-weight:800;font-size:1.2rem}
+.signoff small{display:block;font-family:var(--body);font-weight:400;font-style:italic;color:var(--muted);font-size:.95rem;margin-top:.2rem}
+</style>
+</head>
+
+<body class="why">
+<canvas class="sea" id="sea" aria-hidden="true"></canvas>
+<canvas class="burst" id="burstc" aria-hidden="true"></canvas>
+
+<div class="logobar"><div class="inner logobar-inner"><a class="logo" href="index.html"><img src="img/logo-hammerhead.png" alt="Scalloped hammerhead shark"><div><div class="lname">Sharks Need <span>Us</span></div><div class="lslogan">Older than trees. Running out of time.</div></div></a><a class="back" href="index.html">&larr; Back to the sharks</a></div></div>
+
+<header class="shero">
+  <div class="inner">
+    <span class="eyebrow">Why sharks matter to me</span>
+    <h1>It started with a girl on the telly who loved sharks.</h1>
+    <p class="lede">People ask me why sharks, out of everything. This is the honest answer. It's not a long story but it's mine.</p>
+    <div class="shero-img qcardw">
+      <img src="img/logo-hammerhead.png" alt="Scalloped hammerhead">
+      <div><blockquote>Weird and wacky, but they get things done their own way. Like me.</blockquote><cite>Harriet, on why the scalloped hammerhead is her favourite</cite></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="inner">
+    <div class="chapter">
+      <span class="num">1</span>
+      <h2>How it started</h2>
+      <p>There's a programme called <i>A Kind of Spark</i>. It's about an autistic girl called Addie who absolutely LOVES sharks. Not in a casual way. In a knows-every-fact, talks-about-them-constantly, sharks-are-her-whole-world way. I watched it and something clicked. I wanted to know what she knew. So I started looking things up, and I didn't really stop.</p>
+      <p>That was three years ago. The looking things up turned into reading everything, which turned into watching everything, which turned into this website.</p>
+      <div class="spark"><b>A Kind of Spark</b><span>Based on the book by Elle McNicoll, who is autistic herself. Addie campaigns for a memorial to the women accused of witchcraft in her village, and sharks are the thing she loves most in the world. If you haven't seen it, watch it. If you have, you already know.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg-2)">
+  <div class="inner">
+    <div class="chapter">
+      <span class="num">2</span>
+      <h2>When it got serious</h2>
+      <p>Liking sharks is one thing. Then I read about shark fin soup.</p>
+      <p>If you don't know: they catch the shark, cut its fins off while it's still alive, and throw the rest back in the sea. It can't swim without fins, so it sinks and drowns, or gets eaten, or just bleeds out on the seabed. All of that for a bowl of soup where the fin doesn't even taste of anything. It's there to look expensive.</p>
+      <p>Reading that was the moment it stopped being a thing I was interested in and became a thing I was angry about. Around a hundred million sharks a year. Animals that have been around for 450 million years, being wiped out for a garnish.</p>
+      <div class="pull">That's when I stopped being a fan and started being on their side.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inner">
+    <div class="chapter">
+      <span class="num">3</span>
+      <h2>Why the scalloped hammerhead</h2>
+      <p>Out of 500 kinds of shark, this one is mine. They're weird and wacky. That head makes no sense until you find out it's packed with sensors that can feel a ray's heartbeat under the sand, and then it makes perfect sense. They don't look like anyone else and they don't hunt like anyone else. They get things done their own way.</p>
+      <p>I think that's why. I get things done my own way too.</p>
+      <p>They're also critically endangered, which makes it worse. Their fins are some of the most valuable in the trade, and they've lost over 80% of their population in three generations. The shark I love most is one of the ones most likely to disappear.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band ten">
+  <div class="inner">
+    <div class="chapter">
+      <span class="eyebrow">In ten years</span>
+      <h2>What I actually want to happen</h2>
+      <p>I want people to wake up and smell the coffee.</p>
+      <p>I need people to realise it's not the sharks that are the bad guys. It's the finners. It's the ones above the water, the boats and the people buying the soup and the shops selling "rock salmon" without saying what it is. Sharks have never been the villains in this. We just made films saying they were.</p>
+      <div class="pull">In ten years I want "sharks are dangerous" to sound as daft as "the earth is flat".</div>
+      <p>And I want sharks to live their lives in peace, and get the heck off the menu. I've said that before on this site and I'll keep saying it.</p>
+      <div class="signoff" style="color:#fff">Harriet Jackson<small style="color:#9db7c0">Creator, Sharks Need Us</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inner">
+    <span class="eyebrow">Where to go next</span>
+    <div class="cta" style="margin-top:1rem">
+      <a class="btn gold" href="index.html#whichshark">Find out which shark you are</a>
+      <a class="btn" href="steve.html">Meet my hero</a>
+      <a class="btn" href="index.html#pledge">What you can do</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <p>Written by Harriet Jackson. Every word of this one is mine.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+  /* reveal */
+  var targets=document.querySelectorAll('.band > .inner > *, .ev, .sg, .love, .book, .fact');
+  if('IntersectionObserver' in window&&!RM){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    targets.forEach(function(el,idx){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rv');el.style.transitionDelay=((idx%4)*70)+'ms';io.observe(el)});
+  }
+  /* timeline */
+  document.querySelectorAll('.ev').forEach(function(ev){ev.setAttribute('tabindex','0');ev.setAttribute('role','button');
+    function go(){ev.classList.toggle('open')}
+    ev.addEventListener('click',go);ev.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  /* bubbles */
+  function bubbleField(cv,opts){
+    if(!cv||RM)return;
+    var ctx=cv.getContext('2d'),bs=[],host=opts.host||cv.parentNode,n=opts.n||30,col=opts.col,mouse={x:-1,y:-1},pops=[];
+    function size(){cv.width=opts.fixed?innerWidth:host.clientWidth;cv.height=opts.fixed?innerHeight:host.clientHeight}
+    size();addEventListener('resize',size);
+    function mk(fresh){return {x:Math.random(),y:fresh?1.05:Math.random(),r:Math.random()*(opts.maxr||6)+2,s:Math.random()*.45+.12,w:Math.random()*6.28}}
+    for(var k=0;k<n;k++)bs.push(mk(false));
+    if(opts.fixed){addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY},{passive:true})}
+    (function draw(t){
+      ctx.clearRect(0,0,cv.width,cv.height);ctx.lineWidth=1.2;
+      for(var k=0;k<bs.length;k++){var b=bs[k];b.y-=b.s/700;if(b.y<-.05){bs[k]=mk(true);continue}
+        var x=b.x*cv.width+Math.sin(t/900+b.w)*9,y=b.y*cv.height;
+        if(opts.fixed&&mouse.x>=0){var dx=x-mouse.x,dy=y-mouse.y;if(dx*dx+dy*dy<(b.r+14)*(b.r+14)){pops.push({x:x,y:y,r:b.r,a:1});bs[k]=mk(true);continue}}
+        ctx.strokeStyle=col;ctx.beginPath();ctx.arc(x,y,b.r,0,6.28);ctx.stroke();
+        ctx.fillStyle=col;ctx.beginPath();ctx.arc(x-b.r*.35,y-b.r*.35,b.r*.22,0,6.28);ctx.fill()}
+      for(var j=pops.length-1;j>=0;j--){var p=pops[j];p.r+=1.6;p.a-=.08;if(p.a<=0){pops.splice(j,1);continue}
+        ctx.globalAlpha=p.a;ctx.strokeStyle=col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.stroke();ctx.globalAlpha=1}
+      requestAnimationFrame(draw);
+    })(0);
+  }
+  bubbleField($('sea'),{n:34,col:'rgba(13,107,138,.22)',fixed:true,maxr:7});
+  bubbleField($('deepsea'),{n:40,col:'rgba(230,241,244,.28)',maxr:5});
+  var bc=$('burstc');
+  if(bc&&!RM){
+    var bctx=bc.getContext('2d'),bb=[],braf=null;
+    function bsize(){bc.width=innerWidth;bc.height=innerHeight}bsize();addEventListener('resize',bsize);
+    function spawn(x,y){for(var k=0;k<14;k++)bb.push({x:x+(Math.random()-.5)*20,y:y+(Math.random()-.5)*10,vx:(Math.random()-.5)*2.4,vy:-(Math.random()*3+1.5),r:Math.random()*5+2,a:1});if(!braf)braf=requestAnimationFrame(bstep)}
+    function bstep(){bctx.clearRect(0,0,bc.width,bc.height);bctx.lineWidth=1.3;bctx.strokeStyle='rgba(95,193,223,.9)';
+      for(var k=bb.length-1;k>=0;k--){var b=bb[k];b.x+=b.vx;b.y+=b.vy;b.vy-=.05;b.a-=.018;if(b.a<=0){bb.splice(k,1);continue}
+        bctx.globalAlpha=b.a;bctx.beginPath();bctx.arc(b.x,b.y,b.r,0,6.28);bctx.stroke()}
+      bctx.globalAlpha=1;if(bb.length)braf=requestAnimationFrame(bstep);else{braf=null;bctx.clearRect(0,0,bc.width,bc.height)}}
+    addEventListener('pointerdown',function(e){spawn(e.clientX,e.clientY)},{passive:true});
+  }
+})();
+</script>
+</body>
+</html>

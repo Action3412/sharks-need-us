@@ -84,6 +84,8 @@ svg{display:block;max-width:100%}
 /* words of the creator */
 .creator{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .creator .inner{display:grid;gap:1rem;max-width:760px}
+.creator .dive{margin-top:.4rem}
+@media (prefers-reduced-motion:no-preference){.creator .dive svg{animation:none}}
 .creator blockquote{margin:0;font-family:var(--body);font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.55;font-style:italic}
 .creator blockquote::before{content:"\201C";display:block;font-family:var(--display);font-size:4rem;line-height:.6;color:var(--accent-2);margin-bottom:.4rem}
 .creator .sig{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
@@ -493,6 +495,7 @@ footer li+li{margin-top:.25rem}
     <span class="eyebrow">Words of the creator</span>
     <blockquote>I've loved sharks for 3 whole years now, and this website may only be new and a little messy, but it's always been a dream of mine to help raise awareness for them and tell people what's actually going on in the sharks vs human ocean world. All I ever wanted was for sharks to live their lives in peace, and for them to get the heck off the menu.</blockquote>
     <div class="sig">Harriet Jackson<small>Creator, Sharks Need Us</small></div>
+    <a class="dive" href="why.html" style="background:var(--accent-2);color:#10242c">Why sharks matter to me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
