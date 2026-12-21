@@ -420,6 +420,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wconfetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @media (prefers-reduced-motion:reduce){.wcard.enter{animation:none}}
 
+/* mission statement */
+.mission{background:linear-gradient(135deg,#f6c97a,var(--accent-2) 55%,#e9a847);color:#10242c;position:relative;overflow:hidden;padding-block:5rem}
+.mission::before{content:"";position:absolute;inset:auto auto -40% -10%;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4),rgba(255,255,255,0) 65%);pointer-events:none}
+.mission .inner{position:relative;display:grid;gap:1.2rem;max-width:960px}
+.mission .eyebrow{color:#10242c}
+.mission .line{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.mission .line em{font-style:normal;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+.mission .line s{text-decoration-color:#c2452b;text-decoration-thickness:.08em}
+.mission .sub{font-size:1.1rem;color:#3d3a2e;max-width:60ch}
+.mission .sub b{font-family:var(--display);color:#10242c}
+
 /* pledges */
 .act li{list-style:none;position:relative;padding-left:2rem;cursor:pointer;transition:color .3s}
 .act ul{padding-left:0}
@@ -964,6 +975,14 @@ footer li+li{margin-top:.25rem}
     if(parts.length)raf=requestAnimationFrame(step);else{raf=null;ctx.clearRect(0,0,cv.width,cv.height)}}
 })();
 </script>
+
+<section class="band mission" id="mission">
+  <div class="inner">
+    <span class="eyebrow">The whole point of this site</span>
+    <div class="line">In ten years I want <em>"sharks are dangerous"</em> to sound as daft as <em>"the earth is flat".</em></div>
+    <p class="sub"><b>Harriet Jackson, creator.</b> It won't happen on its own. It happens one person at a time, when they find out what's actually true. You're one of them now. Here's what you can do next.</p>
+  </div>
+</section>
 
 <section class="band">
   <div class="inner">
